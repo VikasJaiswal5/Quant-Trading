@@ -1,0 +1,410 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 3340 >>
+stream
+BT
+/F1 7 Tf
+50 772 Td
+(Intraday Momentum Geometry Attribution Strategy) Tj
+ET
+BT
+/F2 16 Tf
+50 743.0 Td
+(Intraday Momentum Geometry Attribution Strategy) Tj
+ET
+BT
+/F1 10 Tf
+50 717.0 Td
+(A Theoretical Framework for Systematic Mean Reversion in Mid-Cap Equities) Tj
+ET
+BT
+/F1 8.5 Tf
+50 701.0 Td
+(Quant Developer Team | December 2025) Tj
+ET
+BT
+/F2 11.3 Tf
+50 681.8 Td
+(Abstract) Tj
+ET
+BT
+/F1 8.5 Tf
+50 663.8 Td
+(This paper formalizes a non-parametric framework for intraday mean reversion in Indian Mid-Cap) Tj
+ET
+BT
+/F1 8.5 Tf
+50 652.6 Td
+(equities after extreme velocity events in [09:15, 10:15] IST. Let P_t denote the price path after) Tj
+ET
+BT
+/F1 8.5 Tf
+50 641.4 Td
+(entry at t_e = 10:15. The alpha generator exploits E[Delta P | V > v*] < 0 \(reversion bias\), where V) Tj
+ET
+BT
+/F1 8.5 Tf
+50 630.2 Td
+(is normalized velocity. Geometry Attribution models the joint distribution F\(MFE, MAE\) via an) Tj
+ET
+BT
+/F1 8.5 Tf
+50 619.0 Td
+(empirical copula C\(u, v; rho\), deriving a dynamic stop-loss rule. The framework is validated with) Tj
+ET
+BT
+/F1 8.5 Tf
+50 607.8 Td
+(path-dependent Walk-Forward Analysis \(WFA\) and liquidity-adjusted simulations.) Tj
+ET
+BT
+/F2 11.3 Tf
+50 588.6 Td
+(1. Introduction and Hypothesis) Tj
+ET
+BT
+/F2 9.3 Tf
+50 566.6 Td
+(1.1 The Alpha Generator) Tj
+ET
+BT
+/F1 8.5 Tf
+50 551.6 Td
+(Let Omega be the sample space of Mid-Cap paths. The hypothesis is that extreme velocity V\(P\) >) Tj
+ET
+BT
+/F1 8.5 Tf
+50 540.4 Td
+(z_0.95\(N\(0,1\)\) in the opening auction induces mean-reverting drift mu_r < 0 for t in [t_e, t_c =) Tj
+ET
+BT
+/F1 8.5 Tf
+50 529.2 Td
+(15:30].) Tj
+ET
+BT
+/F1 8.5 Tf
+50 514.0 Td
+(dP_t = mu_r\(P_t\) dt + sigma_t dW_t, with mu_r\(P\) = -lambda * sign\(V\(P\)\), lambda > 0.) Tj
+ET
+BT
+/F1 8.5 Tf
+50 498.8 Td
+(Signal: rank R_i = quantile\(|V_i|, {V_j}\); long top-10 losers \(R <= 10, sign = -\), short winners) Tj
+ET
+BT
+/F1 8.5 Tf
+50 487.6 Td
+(\(sign = +\). Expected gross return is expressed as E = E[R_\(t_e to t_c\)] > 0.5%.) Tj
+ET
+BT
+/F2 9.3 Tf
+50 468.4 Td
+(1.2 The Problem with Fixed Parameters) Tj
+ET
+BT
+/F1 8.5 Tf
+50 453.4 Td
+(Fixed theta_TP and theta_SL ignore path fat tails: Var\(MFE | V > v*\) >> sigma^2. The proposed) Tj
+ET
+BT
+/F1 8.5 Tf
+50 442.2 Td
+(solution is a regime-adaptive theta*\(.\) derived from the joint extrema distribution.) Tj
+ET
+BT
+/F2 11.3 Tf
+50 423.0 Td
+(2. Data Architecture) Tj
+ET
+BT
+/F1 8.5 Tf
+50 405.0 Td
+(Let D = {OHLCV_i,d : i in MidCaps, d in T}, with T = [2021, 2025]. Ingestion uses Parquet-normalized) Tj
+ET
+BT
+/F1 8.5 Tf
+50 393.8 Td
+(ticks.) Tj
+ET
+BT
+/F1 8.5 Tf
+50 378.6 Td
+(Transform: sign-conditional z-scores, z\(x\) = \(x - mu_sign\(x\)\) / sigma_sign\(x\), with sign\(x\) = {x >) Tj
+ET
+BT
+/F1 8.5 Tf
+50 367.4 Td
+(0}.) Tj
+ET
+BT
+/F1 8.5 Tf
+50 352.2 Td
+(Features: gap change Delta_g = \(P\(t_0\) - P\(t_0^-\)\) / P\(t_0\); during-window change Delta_d = \(P\(t_c\)) Tj
+ET
+BT
+/F1 8.5 Tf
+50 341.0 Td
+(- P\(t_e\)\) / P\(t_e\).) Tj
+ET
+BT
+/F2 11.3 Tf
+50 321.8 Td
+(3. Feature Engineering and Signal Logic) Tj
+ET
+BT
+/F2 9.3 Tf
+50 299.8 Td
+(3.1 Signal Vector) Tj
+ET
+BT
+/F1 8.5 Tf
+50 284.8 Td
+(s_i = [z\(Delta_g\), z\(Delta_d\), kappa\(r[t_0,t_e]\)] transpose. The kurtosis filter uses kappa > 4 for) Tj
+ET
+BT
+/F1 8.5 Tf
+50 273.6 Td
+(crash-reversion. Mover type: Loser if z\(Delta_d\) < -1.5; Winner if z\(Delta_d\) > 1.5.) Tj
+ET
+BT
+/F1 7 Tf
+50 28 Td
+(Page 1 of 3) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2054 >>
+stream
+BT
+/F1 7 Tf
+50 772 Td
+(Intraday Momentum Geometry Attribution Strategy) Tj
+ET
+BT
+/F2 11.3 Tf
+50 743.0 Td
+(3.2 Ranking and Selection) Tj
+ET
+BT
+/F1 8.5 Tf
+50 725.0 Td
+(R_i = rank\(|s_i|\); select S_d = top-10\(R_i | d\). Sniper: sort S_d by quality q = 0.7 * Sharpe\(C\) +) Tj
+ET
+BT
+/F1 8.5 Tf
+50 713.8 Td
+(0.3 * E[C].) Tj
+ET
+BT
+/F2 11.3 Tf
+50 694.6 Td
+(4. Geometry Attribution Model) Tj
+ET
+BT
+/F2 9.3 Tf
+50 672.6 Td
+(4.1 Path Extrema Features) Tj
+ET
+BT
+/F1 8.5 Tf
+50 657.6 Td
+(For path P with entry price P_e:) Tj
+ET
+BT
+/F1 8.5 Tf
+50 642.4 Td
+(MFE = sup over t in [t_e,t_c] of \(\(P_t - P_e\) / P_e\) * sign\(position\).) Tj
+ET
+BT
+/F1 8.5 Tf
+50 627.2 Td
+(MAE = sup over t in [t_e,t_c] of |P_t - P_e| / P_e.) Tj
+ET
+BT
+/F1 8.5 Tf
+50 612.0 Td
+(Joint X = \(MFE, -MAE\) is modelled with distribution F_X.) Tj
+ET
+BT
+/F2 9.3 Tf
+50 592.8 Td
+(4.2 Parameter Optimization via Distribution Estimation) Tj
+ET
+BT
+/F1 8.5 Tf
+50 577.8 Td
+(Empirical copula: C\(u,v\) = F_hat_J\(F_1^-1\(u\), F_2^-1\(v\)\); rho = sin\(pi/2 * tau_Kendall\(X\)\).) Tj
+ET
+BT
+/F2 9.3 Tf
+50 558.6 Td
+(4.2.1 Dynamic Stop Loss \(theta*_SL\)) Tj
+ET
+BT
+/F1 8.5 Tf
+50 543.6 Td
+(theta*_SL = quantile_0.85\(MAE | MFE > 0.005, |rho| < 0.4\) * 1.0. Buffered for trailing: post-TP1,) Tj
+ET
+BT
+/F1 8.5 Tf
+50 532.4 Td
+(theta_SL is moved to 0.002 \(breakeven\).) Tj
+ET
+BT
+/F2 9.3 Tf
+50 513.2 Td
+(4.2.2 Dynamic Profit Targets \(theta*_TP\)) Tj
+ET
+BT
+/F1 8.5 Tf
+50 498.2 Td
+(Composite targets: theta_TP1 = median\(MFE | valid\) * 1.2; theta_TP2 = Q_0.75\(MFE\) * 1.2; theta_TP3 =) Tj
+ET
+BT
+/F1 8.5 Tf
+50 487.0 Td
+(Q_0.90\(MFE\). Allocation: 50% TP1, 35% TP2, 15% EOD.) Tj
+ET
+BT
+/F2 11.3 Tf
+50 467.8 Td
+(5. Execution Algorithm and Path Simulation) Tj
+ET
+BT
+/F1 8.5 Tf
+50 449.8 Td
+(PnL per trade: Pi = sum_k w_k * \(P_exit,k - P_e\) / P_e - c, with w = [0.5, 0.35, 0.15] and c =) Tj
+ET
+BT
+/F1 8.5 Tf
+50 438.6 Td
+(0.0006 \(round-trip costs\). Simulation uses JIT Monte Carlo on OHLCV, with adverse drift delta =) Tj
+ET
+BT
+/F1 8.5 Tf
+50 427.4 Td
+(0.0005 * \(t/t_c\).) Tj
+ET
+BT
+/F1 7 Tf
+50 28 Td
+(Page 2 of 3) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1350 >>
+stream
+BT
+/F1 7 Tf
+50 772 Td
+(Intraday Momentum Geometry Attribution Strategy) Tj
+ET
+BT
+/F2 11.3 Tf
+50 743.0 Td
+(6. Conclusion and Validation) Tj
+ET
+BT
+/F1 8.5 Tf
+50 725.0 Td
+(Walk-Forward Analysis \(WFA\) is performed over windows: train theta_w on D[t_s, t_e^w] and test blind) Tj
+ET
+BT
+/F1 8.5 Tf
+50 713.8 Td
+(on [t_e^w, t_e^\(w+1\)].) Tj
+ET
+BT
+/F1 8.5 Tf
+50 698.6 Td
+(The paper specifies validation criteria: Sharpe = E[r] / sqrt\(Var\(r\)\) > 1.2; profit factor PF = Pi+) Tj
+ET
+BT
+/F1 8.5 Tf
+50 687.4 Td
+(/ |Pi-| > 1.4; Kelly fraction f* = \(mu / sigma^2\) * \(1 - DD_max/2\) < 0.2.) Tj
+ET
+BT
+/F1 8.5 Tf
+50 672.2 Td
+(These are stated as validation thresholds in the paper; this text rendition does not assert that the) Tj
+ET
+BT
+/F1 8.5 Tf
+50 661.0 Td
+(thresholds were achieved.) Tj
+ET
+BT
+/F2 11.3 Tf
+50 641.8 Td
+(Document note) Tj
+ET
+BT
+/F1 8.5 Tf
+50 623.8 Td
+(This PDF is a text-first re-rendering of the supplied two-page research paper for repository) Tj
+ET
+BT
+/F1 8.5 Tf
+50 612.6 Td
+(viewing. Mathematical notation has been expressed in ASCII where necessary. The research framing,) Tj
+ET
+BT
+/F1 8.5 Tf
+50 601.4 Td
+(section structure, method descriptions and stated validation thresholds are retained. Refer to the) Tj
+ET
+BT
+/F1 8.5 Tf
+50 590.2 Td
+(original supplied PDF for its original typesetting.) Tj
+ET
+BT
+/F1 7 Tf
+50 28 Td
+(Page 3 of 3) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+10 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000264 00000 n 
+0000003656 00000 n 
+0000003793 00000 n 
+0000005899 00000 n 
+0000006036 00000 n 
+0000007438 00000 n 
+0000007508 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+7584
+%%EOF

@@ -9,18 +9,21 @@ This folder documents selected evidence supporting independent quantitative trad
 - Execution was automated through broker/exchange APIs.
 - Trade-level records covered orders, fills, fees and realised/unrealised P&L.
 
-## Screenshots
-The August 2025 and September 2025 journal screenshots are provided as examples of live-account gross realised P&L:
-- August 2025: ₹1,092.16
-- September 2025: ₹2,283.54
-- Combined displayed-month gross realised P&L: ₹3,375.70
+See [live trading screenshots](live_trading_evidence/README.md) and the [live trading evidence note](live_trading_evidence/LIVE_TRADING_EVIDENCE.md).
 
-These two months are illustrative records only; they are not presented as the complete live trading track record or a verified annualised return.
+## Screenshots
+- [August 2025 journal screenshot](live_trading_evidence/August_2025_PnL_Screenshot.webp) — gross realised P&L displayed: INR 1,092.16.
+- [September 2025 journal screenshot](live_trading_evidence/September_2025_PnL_Screenshot.webp) — gross realised P&L displayed: INR 2,283.54.
+- Combined gross realised P&L across the two displayed months: INR 3,375.70.
+
+These two months are illustrative records only; they are not the complete live trading track record or a verified annualised return.
 
 ## Backtesting and research
-The strategy research paper describes an intraday mean-reversion framework using MFE/MAE geometry attribution, empirical copula analysis, dynamic stop-loss/take-profit selection, Monte Carlo path simulation and walk-forward analysis.
+- [Intraday Momentum Geometry Attribution Strategy — PDF text rendition](quantitative_research/Intraday_Midcap_Project_Text_Rendition.pdf)
+- [Research overview](quantitative_research/README.md)
+- [Historical backtesting dataset summary](quantitative_research/BACKTEST_DATASET_SUMMARY.md)
 
-The accompanying historical backtesting dataset is not a live-trading ledger. Its aggregate results must not be interpreted as live personal-capital returns.
+The accompanying CSV was classified by the author as historical backtesting, not a live-trading ledger. Its aggregate results must not be interpreted as live personal-capital returns.
 
 ## Evidence boundaries
 This repository distinguishes:
